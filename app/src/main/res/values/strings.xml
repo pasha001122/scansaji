@@ -1,0 +1,180 @@
+<resources>
+    <string name="app_name">ScanSaji</string>
+
+    <!-- Umum -->
+    <string name="save">Simpan</string>
+    <string name="delete">Hapus</string>
+    <string name="cancel">Batal</string>
+    <string name="back">Kembali</string>
+    <string name="ok">OK</string>
+    <string name="error_network">Tidak ada koneksi internet. Periksa jaringan lalu coba lagi.</string>
+    <string name="error_permission">Akses ditolak. Akun Anda tidak punya izin untuk tindakan ini.</string>
+    <string name="error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+
+    <!-- Login dan registrasi -->
+    <string name="login_title">Masuk Staf</string>
+    <string name="login_tagline">Pantau pesanan dan kelola menu kedai</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Kata sandi</string>
+    <string name="hint_confirm_password">Ulangi kata sandi</string>
+    <string name="hint_full_name">Nama lengkap</string>
+    <string name="login_button">Masuk</string>
+    <string name="register_link">Belum punya akun? Daftar sebagai staf</string>
+    <string name="register_title">Daftar Staf</string>
+    <string name="register_note">Akun baru harus disetujui admin sebelum bisa dipakai.</string>
+    <string name="register_button">Daftar</string>
+    <string name="back_to_login">Sudah punya akun? Masuk</string>
+    <string name="error_email">Masukkan alamat email yang valid.</string>
+    <string name="error_password">Kata sandi wajib diisi.</string>
+    <string name="error_name">Nama wajib diisi.</string>
+    <string name="error_password_length">Kata sandi minimal 6 karakter.</string>
+    <string name="error_password_match">Konfirmasi kata sandi tidak sama.</string>
+    <string name="login_failed">Email atau kata sandi salah.</string>
+    <string name="register_failed">Pendaftaran gagal. Silakan coba lagi.</string>
+    <string name="email_in_use">Email ini sudah terdaftar.</string>
+    <string name="profile_save_failed">Profil gagal disimpan. Pendaftaran dibatalkan, silakan coba lagi.</string>
+    <string name="register_done_title">Pendaftaran berhasil</string>
+    <string name="register_done_message">Akun Anda menunggu persetujuan admin. Anda bisa masuk setelah disetujui.</string>
+    <string name="login_pending">Akun Anda masih menunggu persetujuan admin.</string>
+    <string name="login_rejected">Akun ini tidak aktif. Hubungi admin.</string>
+    <string name="login_no_profile">Akun ini belum terdaftar sebagai staf.</string>
+
+    <!-- Navigasi -->
+    <string name="nav_orders">Pesanan</string>
+    <string name="nav_menu">Menu</string>
+    <string name="nav_tables">Meja &amp; QR</string>
+    <string name="nav_account">Akun</string>
+
+    <!-- Pesanan -->
+    <string name="orders_title">Pesanan</string>
+    <string name="filter_active">Aktif</string>
+    <string name="filter_done">Selesai</string>
+    <string name="orders_empty_active">Belum ada pesanan aktif.</string>
+    <string name="orders_empty_done">Belum ada pesanan yang selesai.</string>
+    <string name="orders_load_failed">Gagal memuat pesanan.</string>
+    <string name="order_update_failed">Gagal mengubah status pesanan.</string>
+    <string name="order_for">Meja %1$s • %2$s</string>
+    <string name="order_note">Catatan: %1$s</string>
+    <string name="short_new">Baru</string>
+    <string name="short_processing">Dimasak</string>
+    <string name="short_ready">Siap diantar</string>
+    <string name="short_done">Selesai</string>
+    <string name="action_process">Proses</string>
+    <string name="action_ready">Tandai siap</string>
+    <string name="action_done">Selesai</string>
+
+    <!-- Detail pesanan -->
+    <string name="detail_title">Detail Pesanan</string>
+    <string name="detail_code">Kode %1$s</string>
+    <string name="detail_table">Meja</string>
+    <string name="detail_customer">Pelanggan</string>
+    <string name="detail_time">Waktu pesan</string>
+    <string name="detail_items">Pesanan</string>
+    <string name="detail_note">Catatan untuk dapur</string>
+    <string name="detail_total">Total (bayar di kasir)</string>
+    <string name="detail_status">Status</string>
+    <string name="order_not_found">Pesanan tidak ditemukan.</string>
+
+    <!-- Menu -->
+    <string name="menu_title">Menu</string>
+    <string name="menu_add">Tambah</string>
+    <string name="search_hint">Cari nama atau deskripsi menu</string>
+    <string name="category_all">Semua</string>
+    <string name="menu_empty">Belum ada menu. Ketuk Tambah untuk mulai.</string>
+    <string name="menu_not_found">Menu \"%1$s\" tidak ditemukan.</string>
+    <string name="menu_empty_category">Belum ada menu di kategori ini.</string>
+    <string name="menu_form_add">Tambah Menu</string>
+    <string name="menu_form_edit">Ubah Menu</string>
+    <string name="hint_menu_name">Nama menu</string>
+    <string name="hint_menu_desc">Deskripsi (opsional)</string>
+    <string name="hint_menu_price">Harga (Rp)</string>
+    <string name="label_menu_photo">Foto menu</string>
+    <string name="menu_photo_empty">Belum ada foto (opsional).</string>
+    <string name="menu_photo_pick">Pilih dari galeri</string>
+    <string name="menu_photo_change">Ganti foto</string>
+    <string name="menu_photo_remove">Hapus foto</string>
+    <string name="menu_photo_failed">Foto tidak bisa dibaca. Coba pilih foto lain.</string>
+    <string name="label_category">Kategori</string>
+    <string name="label_available">Tersedia</string>
+    <string name="label_recommended">Tampilkan di Rekomendasi</string>
+    <string name="label_signature">Beri label Signature</string>
+    <string name="error_menu_name">Nama menu wajib diisi.</string>
+    <string name="error_menu_price">Masukkan harga yang valid.</string>
+    <string name="menu_saved">Menu disimpan.</string>
+    <string name="menu_deleted">Menu dihapus.</string>
+    <string name="menu_save_failed">Gagal menyimpan. Periksa koneksi dan hak akses.</string>
+    <string name="menu_load_failed">Gagal memuat menu.</string>
+    <string name="menu_delete_title">Hapus menu?</string>
+    <string name="menu_delete_message">Menu ini akan dihapus permanen.</string>
+    <string name="status_available">Tersedia</string>
+    <string name="status_sold_out">Habis</string>
+    <string name="menu_item_info">%1$s • %2$s</string>
+
+    <!-- Meja dan QR -->
+    <string name="tables_title">Meja &amp; QR</string>
+    <string name="tables_add">Tambah</string>
+    <string name="tables_print_all">Cetak semua QR</string>
+    <string name="tables_empty">Belum ada meja. Ketuk Tambah untuk mulai.</string>
+    <string name="tables_load_failed">Gagal memuat daftar meja.</string>
+    <string name="tables_add_title">Tambah meja</string>
+    <string name="tables_add_message">Satu meja: ketik 5 atau A12. Banyak meja sekaligus: ketik 1-10.</string>
+    <string name="tables_add_hint">Nomor meja atau rentang</string>
+    <string name="tables_add_invalid">Format tidak valid. Gunakan huruf dan angka (maks. 10 karakter), atau rentang seperti 1-10 (maks. %1$d meja).</string>
+    <string name="tables_add_exists">Meja ini sudah ada.</string>
+    <string name="tables_added">%1$d meja ditambahkan.</string>
+    <string name="table_name">Meja %1$s</string>
+    <string name="qr_scan_to_order">Scan untuk memesan</string>
+    <string name="table_qr_description">Kode QR untuk memesan dari meja ini</string>
+    <string name="table_share">Bagikan / simpan gambar</string>
+    <string name="table_share_failed">Gagal menyiapkan gambar QR.</string>
+    <string name="table_print">Cetak</string>
+    <string name="table_delete">Hapus meja</string>
+    <string name="table_delete_title">Hapus Meja %1$s?</string>
+    <string name="table_delete_message">QR yang sudah dicetak tetap bisa dipakai pelanggan, tetapi meja ini hilang dari daftar.</string>
+    <string name="table_deleted">Meja dihapus.</string>
+
+    <!-- Akun -->
+    <string name="account_title">Akun</string>
+    <string name="role_admin">Admin</string>
+    <string name="role_staff">Staf</string>
+    <string name="account_logout">Keluar</string>
+    <string name="dark_mode">Mode gelap</string>
+    <string name="account_load_failed">Gagal memuat data akun.</string>
+    <string name="approvals_title">Menunggu persetujuan</string>
+    <string name="approvals_empty">Tidak ada pendaftar yang menunggu.</string>
+    <string name="approve">Setujui</string>
+    <string name="reject">Tolak</string>
+    <string name="reject_title">Tolak pendaftar?</string>
+    <string name="reject_message">%1$s tidak akan bisa masuk ke aplikasi.</string>
+    <string name="approval_failed">Gagal memproses persetujuan.</string>
+    <string name="approved_toast">Staf disetujui.</string>
+    <string name="rejected_toast">Pendaftar ditolak.</string>
+    <!-- Tahap 2: filter, ringkasan harian, notifikasi -->
+    <string name="filter_new">Baru</string>
+    <string name="filter_processing">Dimasak</string>
+    <string name="filter_ready">Siap diantar</string>
+    <string name="orders_empty_filtered">Tidak ada pesanan dengan status ini.</string>
+    <string name="summary_orders">Pesanan hari ini</string>
+    <string name="summary_active">Masih aktif</string>
+    <string name="summary_revenue">Penjualan hari ini</string>
+    <string name="new_order_alert">Pesanan baru: Meja %1$s • %2$s</string>
+    <string name="new_orders_alert">%1$d pesanan baru masuk</string>
+    <string name="alert_view">Lihat</string>
+    <string name="pay_paid">Lunas</string>
+    <string name="pay_cashier">Bayar di kasir</string>
+    <string name="notification_channel_orders">Pesanan baru</string>
+    <string name="notification_channel_orders_description">Pemberitahuan ketika pesanan baru masuk ke ScanSaji.</string>
+    <string name="notification_new_order_title">Pesanan baru masuk</string>
+    <string name="brand_first" translatable="false">Scan</string>
+    <string name="brand_second" translatable="false">Saji</string>
+    <string name="header_subtitle">Panel kedai</string>
+    <string name="offline_use_app">Koneksi internet diperlukan untuk menggunakan ScanSaji.</string>
+    <string name="offline_login">Koneksi internet diperlukan untuk login.</string>
+    <string name="offline_register">Koneksi internet diperlukan untuk mendaftar.</string>
+    <string name="offline_access">Koneksi internet diperlukan untuk mengakses ScanSaji.</string>
+    <string name="offline_dropped">Koneksi internet terputus. Silakan coba kembali.</string>
+    <string name="seed_menu_done">Menu fast food berhasil dimasukkan</string>
+    <string name="seed_tables_done">10 meja QR demo siap digunakan</string>
+    <string name="summary_zero" translatable="false">0</string>
+    <string name="summary_revenue_zero" translatable="false">Rp 0</string>
+</resources>

@@ -1,0 +1,22 @@
+PATCH SCANSAJI V9 - NOTIFIKASI DAN ROTASI
+
+Perubahan:
+1. Menambahkan izin POST_NOTIFICATIONS di AndroidManifest.xml.
+2. HostActivity membuat Notification Channel dan meminta izin notifikasi runtime pada Android 13+.
+3. Saat listener Firestore mendeteksi pesanan baru yang sudah terkonfirmasi ketika aplikasi sedang berjalan, aplikasi menampilkan notifikasi sistem, bunyi, dan Snackbar.
+4. Jika izin notifikasi ditolak, aplikasi tetap berjalan; bunyi dan Snackbar tetap tersedia.
+5. MenuFragment menyimpan kata pencarian dan kategori yang dipilih saat konfigurasi layar berubah.
+6. MenuFormActivity tidak menjalankan pemuatan ulang dokumen yang dapat menimpa state input yang dipulihkan Android setelah rotasi.
+
+Batasan penting:
+- Implementasi notifikasi ini aktif ketika HostActivity berjalan/terlihat. HostActivity melepas listener Firestore di onStop(), sehingga notifikasi tidak dijamin muncul ketika aplikasi berada di background atau ditutup.
+- Untuk notifikasi background/ketika aplikasi ditutup, tahap lanjutan yang tepat adalah Firebase Cloud Messaging (FCM) dengan pengiriman dari server tepercaya.
+- Project belum berhasil di-build di lingkungan penyusunan patch ini karena Gradle Wrapper perlu mengunduh Gradle 9.5.0 dan koneksi jaringan tidak tersedia. Lakukan Gradle Sync dan Build di Android Studio sebelum mengganti project utama.
+
+PATCH FAST FOOD DEMO
+1. Kategori menu diganti menjadi Burger, Ayam Goreng, Paket Hemat, Snack, dan Minuman.
+2. Ditambahkan FastFoodDemoSeeder. Saat admin masuk pertama kali setelah patch, katalog menus lama diganti dengan 14 menu fast food beserta deskripsi, harga, kategori, dan URL foto.
+3. Seeder menambahkan meja MEJA01 sampai MEJA10 yang belum ada; meja lama tidak dihapus.
+4. Seeder berjalan satu kali per instalasi aplikasi melalui SharedPreferences. Data menu dan meja tersimpan di Firestore sehingga website yang memakai project Firebase yang sama dapat membacanya.
+5. Foto menu diambil dari URL gambar Unsplash; perangkat memerlukan koneksi internet untuk menampilkannya.
+6. Seeder hanya dipanggil untuk akun admin. Pastikan akun admin memiliki izin tulis sesuai firestore.rules.

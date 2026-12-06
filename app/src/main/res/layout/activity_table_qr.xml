@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+        android:fontFamily="sans-serif-black"
+        android:textSize="26sp"
+            android:id="@+id/tvQrTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold" />
+
+        <ImageView
+        android:background="@drawable/bg_panel"
+        android:padding="12dp"
+        android:layout_width="300dp"
+            android:id="@+id/ivQr"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/table_qr_description" />
+
+        <TextView
+            android:id="@+id/tvQrUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textColor="@color/text_muted"
+            android:textIsSelectable="true"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnShareQr"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/brand"
+            android:text="@string/table_share"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/btnPrintQr"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            app:strokeColor="@color/brand"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/table_print"
+            android:textAllCaps="false"
+            android:textColor="@color/brand_dark" />
+
+        <Button
+            android:id="@+id/btnBackQr"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            app:strokeColor="@color/brand"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/back"
+            android:textAllCaps="false"
+            android:textColor="@color/brand_dark" />
+
+        <Button
+            android:id="@+id/btnDeleteTable"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/table_delete"
+            android:textAllCaps="false"
+            android:textColor="@color/danger" />
+    </LinearLayout>
+</ScrollView>

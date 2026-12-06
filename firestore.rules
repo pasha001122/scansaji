@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasProfile() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Admin: role 'admin'. Dibuat lewat Firebase Console, bukan lewat aplikasi.
+    function isAdmin() {
+      return hasProfile() && profile().role == 'admin';
+    }
+
+    // Staf: admin, atau staf yang sudah disetujui admin.
+    function isStaff() {
+      return isAdmin()
+        || (hasProfile() && profile().role == 'staff' && profile().approved == true);
+    }
+
+    // Profil staf/admin.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Pendaftaran staf: hanya untuk akun email/sandi (bukan anonim), hanya dokumen miliknya sendiri,
+      // dan selalu berstatus staf yang belum disetujui.
+      allow create: if signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'role', 'approved', 'createdAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'staff'
+        && request.resource.data.approved == false
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 50;
+
+      // Hanya admin yang boleh menyetujui/menolak (mengubah role atau approved).
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Menu: semua yang login (termasuk pelanggan anonim di halaman web) boleh baca,
+    // hanya staf yang boleh mengubah.
+    match /menus/{menuId} {
+      allow read: if signedIn();
+      allow write: if isStaff();
+    }
+
+    // Meja: daftar nomor meja untuk pembuatan QR. Pelanggan (anonim) boleh membaca untuk
+    // menampilkan jumlah meja di halaman web; hanya staf yang boleh mengubah.
+    // ID dokumen = nomor meja (huruf besar dan angka, maksimal 10 karakter).
+    match /tables/{tableId} {
+      allow read: if signedIn();
+      allow create, update: if isStaff()
+        && request.resource.data.keys().hasOnly(['label', 'createdAt'])
+        && request.resource.data.label is string
+        && request.resource.data.label == tableId
+        && request.resource.data.label.matches('^[A-Z0-9]{1,10}$')
+        && request.resource.data.createdAt is int;
+      allow delete: if isStaff();
+    }
+
+    // Pesanan
+    match /orders/{orderId} {
+      // Pelanggan membuat pesanan atas identitas anonimnya sendiri, dengan status awal 'baru'.
+      // paymentStatus hanya boleh 'menunggu' (bayar online) atau 'kasir'. Status 'lunas' hanya bisa
+      // diberikan oleh Cloud Functions (Admin SDK) setelah Midtrans mengonfirmasi.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['customerUid', 'customerName', 'tableNumber', 'items',
+             'total', 'note', 'status', 'createdAt', 'paymentMethod', 'paymentStatus'])
+        && request.resource.data.paymentMethod in ['online', 'kasir']
+        && request.resource.data.paymentStatus == (request.resource.data.paymentMethod == 'online' ? 'menunggu' : 'kasir')
+        && request.resource.data.customerUid == request.auth.uid
+        && request.resource.data.status == 'baru'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.customerName is string
+        && request.resource.data.customerName.size() > 0
+        && request.resource.data.customerName.size() <= 30
+        && request.resource.data.tableNumber is string
+        && request.resource.data.tableNumber.size() > 0
+        && request.resource.data.tableNumber.size() <= 10
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 50
+        && request.resource.data.total is int
+        && request.resource.data.total > 0;
+
+      // Pelanggan hanya bisa melihat pesanannya sendiri; staf melihat semua.
+      allow read: if isStaff()
+        || (signedIn() && resource.data.customerUid == request.auth.uid);
+
+      // Hanya staf yang boleh mengubah status.
+      allow update: if isStaff();
+      allow delete: if false;
+    }
+  }
+}
